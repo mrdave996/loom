@@ -41,3 +41,6 @@ starter.md
 
 # WordPress exports
 *.xml
+
+# Contact form submissions are runtime data, never source content
+/content/submissions/

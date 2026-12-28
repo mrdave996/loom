@@ -40,6 +40,12 @@ Turnstile is configured per site, outside the shared engine, for example:
 ],
 ```
 
+Contact form submissions (including spam logs) are runtime data written to
+`content/submissions/`. Never commit or export them to Git. Add
+`/content/submissions/` to the root `.gitignore` of each Loom site, and exclude
+that path from automated scratch snapshots and source/deployment exports.
+Keep any required submissions in access-controlled storage outside version control.
+
 Keep the secret key in the server environment, never in Git. Turnstile is
 verified server-side against Cloudflare before a submission is stored or
 emailed. Server-level controls such as fail2ban can complement this, but are
